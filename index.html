@@ -64,7 +64,6 @@
             --color-bg-light: #F9FAFB;
             --color-border: #E5E7EB;
             --font-main: 'Hanken Grotesk', sans-serif;
-            /* Tasarım 1812px genişlikte çizildi: 1 birim = 1 tasarım pikseli */
             --u: min(1px, 100vw / 1812);
             --header-h: 72px;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
@@ -79,7 +78,6 @@
 
         @media (min-width: 992px) { :root { --header-h: max(64px, calc(var(--u) * 79)); } }
 
-        /* GENEL DÜZEN & OVERFLOW KORUMASI */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
         
@@ -89,8 +87,7 @@
             background-color: var(--color-bg-white); 
             line-height: 1.6; 
             -webkit-font-smoothing: antialiased; 
-            /* padding-bottom kaldırıldı, footer zaten sayfayı bitiriyor */
-            padding-bottom: 0 !important; /* Footer altında boşluk olmasın diye */
+            padding-bottom: 0 !important;
         }
         
         .container { max-width: min(1322px, 90vw + 48px); width: 100%; margin: 0 auto; padding: 0 1.5rem; }
@@ -109,7 +106,6 @@
         .section-title { font-size: clamp(2rem, 3.5vw, 2.5rem); margin-bottom: 1rem; letter-spacing: -0.02em; }
         .section-subtitle { font-size: clamp(1rem, 2vw, 1.125rem); color: var(--color-text-muted); margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 600px; }
 
-        /* BUTONLAR */
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
             padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 2vw, 2rem);
@@ -131,7 +127,6 @@
         }
         @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
 
-        /* NAVBAR & LOGO */
         .header {
             position: fixed; top: 0; left: 0; width: 100%;
             background-color: #FFFFFF; box-shadow: 0 2px 14px rgba(15, 35, 80, 0.07);
@@ -173,7 +168,6 @@
             .mobile-menu-btn { display: flex; }
         }
 
-        /* HERO BÖLÜMÜ */
         .hero {
             padding: 0; margin-top: var(--header-h); min-height: calc(var(--u) * 679);
             background: linear-gradient(180deg, #FBFCFE 0%, #F6F9FD 60%, #F7FAFE 100%);
@@ -190,14 +184,12 @@
         }
         .hero-actions .btn svg { width: max(22px, calc(var(--u) * 30)); height: max(22px, calc(var(--u) * 30)); flex-shrink: 0; }
 
-        /* Cihaz görseli: sahne ve kartlar aynı kutuya göre konumlanır */
         .hero-visual {
             position: absolute; z-index: 1; bottom: 0; left: calc(50% - var(--u) * 100);
             width: calc(var(--u) * 1006); height: calc(var(--u) * 674);
         }
         .hero-scene { width: 100%; height: 100%; max-width: none; }
 
-        /* YENİ HERO STATS TASARIMI */
         .hero-stats {
             position: absolute; left: calc(var(--u) * 79); top: calc(var(--u) * 64); width: calc(var(--u) * 553);
             display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 21.5);
@@ -254,7 +246,6 @@
             display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
         }
 
-        /* Trust Bar */
         .trust-bar-wrapper {
             position: relative; z-index: 2; background: #FFFFFF; border-radius: 0 0 18px 18px;
             box-shadow: 0 8px 24px rgba(15, 35, 80, 0.06);
@@ -267,12 +258,11 @@
         .trust-item + .trust-item::before { content: ''; width: 1px; height: 18px; background: #E9EDF4; margin-right: calc(var(--u) * 26); }
         .trust-item svg { width: max(20px, calc(var(--u) * 30)); height: max(20px, calc(var(--u) * 30)); flex-shrink: 0; }
 
-        /* HİZMETLERİMİZ KARTLARI */
         .service-card {
             background: var(--color-bg-white); border: 1px solid var(--color-border);
             border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.5rem); height: 100%;
             transition: var(--transition); position: relative; overflow: hidden;
-            display: flex; flex-direction: column; cursor: pointer; /* Tıklanabilir */
+            display: flex; flex-direction: column; cursor: pointer;
         }
         .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: var(--color-primary); }
         .service-icon {
@@ -285,7 +275,6 @@
         .service-card:hover h3 { color: var(--color-primary); }
         .service-card p { color: var(--color-text-muted); font-size: 0.95rem; margin: 0; flex-grow: 1; }
         
-        /* Oku Hep Görünür Yapan Güncelleme */
         .service-arrow { 
             margin-top: auto; padding-top: 1.25rem; color: var(--color-primary); 
             opacity: 1; transform: translateX(0); transition: var(--transition); 
@@ -293,7 +282,6 @@
         }
         .service-card:hover .service-arrow { transform: translateX(8px); }
 
-        /* NEDEN BİZ */
         .feature-card {
             background: var(--color-bg-white); border: 1px solid var(--color-border);
             padding: clamp(1rem, 2vw, 1.5rem); border-radius: var(--radius); display: flex; align-items: center;
@@ -305,10 +293,8 @@
         .feature-card h4 { font-size: 1.15rem; margin-bottom: 0.25rem; }
         .feature-card p { font-size: 0.95rem; color: var(--color-text-muted); margin: 0; }
 
-        /* KURUMSAL DEĞERLER (Hakkımızda) */
         .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
 
-        /* 2. El Alım Satım */
         .sh-wrapper { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; z-index: 1; }
         .sh-glow { 
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
@@ -339,7 +325,6 @@
         .sh-stat p { font-size: clamp(0.875rem, 1.5vw, 1rem); color: var(--color-text-muted); font-weight: 600; margin: 0; }
         .sh-actions { display: flex; gap: 16px; justify-content: center; align-items: center; }
 
-        /* SSS */
         .accordion-item { border-bottom: 1px solid var(--color-border); }
         .accordion-header {
             width: 100%; display: flex; justify-content: space-between; align-items: center;
@@ -354,7 +339,6 @@
         .accordion-header.active + .accordion-content { visibility: visible; }
         .accordion-content p { padding-bottom: 1.5rem; color: var(--color-text-muted); margin: 0; }
 
-        /* PREMIUM CTA BÖLÜMÜ */
         .premium-cta {
             position: relative;
             background: linear-gradient(135deg, #0B1120 0%, #102A43 50%, #004494 100%);
@@ -425,8 +409,7 @@
 
         .cta-trust .stars { color: #F59E0B; letter-spacing: 2px; }
 
-        /* FOOTER & LOGO */
-        .footer { background-color: #111827; color: white; padding-top: 80px; padding-bottom: 40px; margin-top: 0; /* Footer üstünde boşluk olmasın */ }
+        .footer { background-color: #111827; color: white; padding-top: 80px; padding-bottom: 40px; margin-top: 0; }
         
         .footer-logo { 
             filter: none !important; background: transparent !important; border: none !important; 
@@ -443,7 +426,6 @@
         .contact-info a:hover { color: white; }
         .footer-bottom { margin-top: 60px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; color: #9CA3AF; font-size: 0.875rem; }
 
-        /* STICKY FAB BUTTONS */
         .sticky-fab { position: fixed; bottom: 69px; right: 28px; display: flex; flex-direction: column; gap: 8px; z-index: 990; }
         .fab-btn { width: clamp(52px, calc(var(--u) * 66), 66px); height: clamp(52px, calc(var(--u) * 66), 66px); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: var(--shadow-md); transition: var(--transition); cursor: pointer; border: none; }
         .fab-wa { background: var(--color-success); } .fab-wa:hover { background: #03B149; transform: scale(1.1); box-shadow: var(--glow-success); }
@@ -453,7 +435,6 @@
         .fab-up.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .fab-up:hover { background: #000; transform: scale(1.1); }
 
-        /* MODAL (POPUP) SISTEMİ */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(5px);
@@ -487,13 +468,10 @@
         .modal-body ul { margin-left: 20px; margin-bottom: 1rem; color: var(--color-text-muted); }
         .modal-body li { margin-bottom: 8px; line-height: 1.6; }
 
-        /* Animasyonlar */
         .reveal-up { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
         .reveal-visible { opacity: 1; transform: translateY(0); }
 
-        /* MOBİL RESPONSIVE DÜZENLEMELER */
         @media (max-width: 991px) {
-            /* Kart ve sahne birimi telefon genişliğine göre yeniden ölçeklenir */
             .hero-copy { width: 100%; padding: 36px 0 28px; }
             .hero-title { font-size: clamp(2.6rem, 11.5vw, 4.5rem); margin-bottom: 16px; }
             .hero-desc { font-size: 1.0625rem; line-height: 1.5; max-width: 560px; margin-bottom: 24px; }
@@ -570,7 +548,6 @@
         <symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol>
     </svg>
 
-    <!-- NAVBAR -->
     <header class="header" id="header">
         <div class="container">
             <nav class="navbar">
@@ -605,7 +582,6 @@
     </header>
 
     <main>
-    <!-- HERO -->
     <section class="hero">
         <svg class="hero-waves" viewBox="0 0 460 679" preserveAspectRatio="none" aria-hidden="true">
             <defs><linearGradient id="waveFade" x1="0" x2="1"><stop offset="0" stop-color="#E9F2FC"/><stop offset="1" stop-color="#E9F2FC" stop-opacity="0"/></linearGradient></defs>
@@ -652,7 +628,6 @@
         </div>
     </section>
 
-    <!-- TRUST BAR -->
     <div class="trust-bar-wrapper">
         <div class="trust-bar">
                 <div class="trust-item"><svg class="icon" aria-hidden="true"><use href="#i-check-circle-2"/></svg> Aynı Gün Servis</div>
@@ -663,7 +638,6 @@
         </div>
     </div>
 
-    <!-- HİZMETLERİMİZ -->
     <section id="hizmetler" class="bg-light">
         <div class="container">
             <h2 class="section-title reveal-up">Uzmanlık Alanlarımız</h2>
@@ -671,7 +645,6 @@
 
             <div class="row g-4">
                 
-                <!-- 1. Çamaşır Makinesi -->
                 <div class="col-lg-3 col-md-6 reveal-up">
                     <div class="service-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openModal('modal-camasir')">
                         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg></div>
@@ -696,7 +669,6 @@
                     </div>
                 </div>
                 
-                <!-- 2. Bulaşık Makinesi -->
                 <div class="col-lg-3 col-md-6 reveal-up">
                     <div class="service-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openModal('modal-bulasik')">
                         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-droplets"/></svg></div>
@@ -716,7 +688,6 @@
                     </div>
                 </div>
                 
-                <!-- 3. Buzdolabı & Soğutma -->
                 <div class="col-lg-3 col-md-6 reveal-up">
                     <div class="service-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openModal('modal-sogutma')">
                         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-snowflake"/></svg></div>
@@ -737,7 +708,6 @@
                     </div>
                 </div>
                 
-                <!-- 4. Klima Sistemleri -->
                 <div class="col-lg-3 col-md-6 reveal-up">
                     <div class="service-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openModal('modal-klima')">
                         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></div>
@@ -761,7 +731,6 @@
                     </div>
                 </div>
                 
-                <!-- 5. Kombi & Petek -->
                 <div class="col-lg-3 col-md-6 reveal-up">
                     <div class="service-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openModal('modal-kombi')">
                         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></div>
@@ -781,7 +750,6 @@
                     </div>
                 </div>
                 
-                <!-- 6. Kurutma Makinesi -->
                 <div class="col-lg-3 col-md-6 reveal-up">
                     <div class="service-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openModal('modal-kurutma')">
                         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-fan"/></svg></div>
@@ -801,7 +769,6 @@
                     </div>
                 </div>
                 
-                <!-- 7. Fırın & Ev Aletleri -->
                 <div class="col-lg-3 col-md-6 reveal-up">
                     <div class="service-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openModal('modal-firin')">
                         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-chef-hat"/></svg></div>
@@ -822,7 +789,6 @@
                     </div>
                 </div>
 
-                <!-- 8. Endüstriyel Mutfak -->
                 <div class="col-lg-3 col-md-6 reveal-up">
                     <div class="service-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openModal('modal-endustriyel')">
                         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg></div>
@@ -850,7 +816,6 @@
         </div>
     </section>
 
-    <!-- NEDEN BİZ -->
     <section id="neden-biz">
         <div class="container">
             <div class="row align-items-center g-5">
@@ -902,12 +867,10 @@
         </div>
     </section>
 
-    <!-- HAKKIMIZDA (Kurumsal Değerlerimiz) -->
     <section id="hakkimizda" class="bg-light">
         <div class="container">
             <div class="row align-items-center g-5">
                 
-                <!-- SOL -->
                 <div class="col-lg-6 reveal-up">
                     <div>
                         <div class="about-stats">
@@ -927,7 +890,6 @@
                     </div>
                 </div>
                 
-                <!-- SAĞ -->
                 <div class="col-lg-6 reveal-up">
                     <h2 class="section-title">40 Yıllık Tecrübe ile Soğutma ve Beyaz Eşya Servisinde Güvenin Adresi</h2>
                     <p style="color:var(--color-text-muted); font-size:1.125rem; margin-bottom:1.5rem;">1980’lerden bugüne, çekirdekten yetişen uzmanlığımız ve mesleğe olan tutkumuzla sektörde güven inşa ediyoruz. Usta Eller Teknik Servis olarak, 40 yılı aşan tecrübemizi günümüz modern teknolojileriyle birleştirerek hem ev tipi hem de profesyonel endüstriyel cihazlar için eksiksiz teknik destek sağlıyoruz.</p>
@@ -937,7 +899,6 @@
         </div>
     </section>
 
-    <!-- 2. EL ALIM SATIM -->
     <section id="ikinci-el" class="bg-light">
         <div class="container reveal-up">
             <div class="sh-wrapper">
@@ -991,7 +952,6 @@
         </div>
     </section>
 
-    <!-- SSS -->
     <section id="sss">
         <div class="container">
             <div class="row">
@@ -1043,7 +1003,6 @@
         </div>
     </section>
 
-    <!-- PREMIUM CTA BÖLÜMÜ -->
     <section class="premium-cta">
         <div class="cta-bg-glow-1"></div>
         <div class="cta-bg-glow-2"></div>
@@ -1077,7 +1036,6 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer id="iletisim" class="footer">
         <div class="container">
             <div class="row g-5">
@@ -1121,7 +1079,6 @@
         </div>
     </footer>
 
-    <!-- STICKY ACTION BUTTONS -->
     <div class="sticky-fab">
         <a href="https://wa.me/905465916149?text=Merhaba%20Usta%20Eller%20Teknik%20Servis%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank" rel="noopener" class="fab-btn fab-wa" title="WhatsApp" aria-label="WhatsApp">
             <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
@@ -1134,7 +1091,6 @@
         </button>
     </div>
 
-    <!-- HİZMETLER POPUP (MODAL) YAPI -->
     <div class="modal-overlay" id="serviceModal">
         <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <button class="modal-close" aria-label="Kapat" onclick="closeModal()"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -1145,13 +1101,11 @@
                 <h3 class="modal-title" id="modalTitle">Detaylar</h3>
             </div>
             <div class="modal-body" id="modalBody">
-                <!-- İçerik Dinamik Yüklenecek -->
             </div>
         </div>
     </div>
 
     <script>
-        // Mobil Menü Toggle
         const mobileBtn = document.getElementById('mobileBtn');
         const navCenter = document.querySelector('.nav-center');
         mobileBtn.addEventListener('click', () => { navCenter.classList.toggle('active'); });
@@ -1159,7 +1113,6 @@
             link.addEventListener('click', () => { if(window.innerWidth <= 991) navCenter.classList.remove('active'); });
         });
 
-        // Scroll to Top
         const scrollToTopBtn = document.getElementById('scrollToTop');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 500) scrollToTopBtn.classList.add('visible');
@@ -1167,7 +1120,6 @@
         });
         scrollToTopBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-        // Ripple Efekti
         document.querySelectorAll('.btn-ripple').forEach(button => {
             button.addEventListener('click', function (e) {
                 const rect = this.getBoundingClientRect();
@@ -1180,7 +1132,6 @@
             });
         });
 
-        // Accordion (SSS)
         document.querySelectorAll('.accordion-header').forEach(header => {
             header.addEventListener('click', () => {
                 const content = header.nextElementSibling;
@@ -1198,7 +1149,6 @@
             });
         });
 
-        // Sayaç (Counter)
         const counters = document.querySelectorAll('.counter');
         const counterOptions = { threshold: 0.5 };
         const counterObserver = new IntersectionObserver((entries, observer) => {
@@ -1224,7 +1174,6 @@
         }, counterOptions);
         counters.forEach(counter => counterObserver.observe(counter));
 
-        // Scroll Reveal
         const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1235,7 +1184,6 @@
         }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
         document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
 
-        // POPUP (MODAL) YÖNETİMİ
         const serviceModal = document.getElementById('serviceModal');
         const modalTitle = document.getElementById('modalTitle');
         const modalBody = document.getElementById('modalBody');
@@ -1247,18 +1195,15 @@
             const sourceEl = document.getElementById(sourceId);
             if(!sourceEl) return;
             
-            // Verileri Çek
             const iconName = sourceEl.querySelector('.modal-source-icon').getAttribute('data-icon');
             const title = sourceEl.querySelector('.modal-source-title').innerHTML;
             const content = sourceEl.querySelector('.modal-source-body').innerHTML;
 
-            // Modala Ekle
             modalTitle.innerHTML = title;
             modalBody.innerHTML = content;
             
             modalIconContainer.innerHTML = `<svg class="icon" style="width: 32px; height: 32px;" aria-hidden="true"><use href="#i-${iconName}"/></svg>`;
 
-            // Modalı Aç (Daha akıcı bir deneyim için overflow gizlendi)
             modalOpener = document.activeElement;
             serviceModal.classList.add('active');
             serviceModal.querySelector('.modal-close').focus({ preventScroll: true });
@@ -1271,7 +1216,6 @@
             document.body.style.overflow = '';
         }
 
-        // Klavye: hizmet kartları Enter/Boşluk ile açılır, pencere Escape ile kapanır
         document.querySelectorAll('.service-card').forEach(card => {
             card.addEventListener('keydown', (e) => {
                 if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); card.click(); }
@@ -1283,7 +1227,6 @@
             if (e.key === 'Tab') { e.preventDefault(); serviceModal.querySelector('.modal-close').focus(); }
         });
 
-        // Dışarı tıklanınca modal kapansın
         window.onclick = function(event) {
             if (event.target == serviceModal) {
                 closeModal();
